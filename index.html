@@ -10,9 +10,37 @@
 <input type="text" id="genre" name="genre" placeholder="e.g., Pop, Rock, Jazz">
 <button type="button" onclick="CreatePlaylist()">Create Playlist</button>
 
-<h2> Results</h2>
+<h2 id="results=heading"> Results</h2>
 <p>Song List: </p>
 <ul id="song-suggestions"></ul>
-<script></script>
+<script>
+    const genres = {
+        "indie": ["The Less I Know The Better - Tame Impala", "The Suburbs - Arcade Fire", "Bitter Sweet Symphony - The Verve", "Take Me Out - Franz Ferdinand", "The Faithful Heart - Wons Phreely"],
+        "rap":  ["Lose Yourself - Eminem", "Passionfruit - Drake", "rockstar (feat. 21 Savage) - Post Malone", "NOTE TO SELF - Langston Parris", "BABYLON - Markus X"],
+        "pop": ["Hey Jude - The Beatles", "Billie Jean - Michael Jackson", "Janice STFU - Drake", "Great Expectation - Sienna Spiro", "Oh Yeah? - Steve Lacy"],
+    }
+    function CreatePlaylist() {
+        const input = document.getElementById("genre")
+        const search = input.value.toLowerCase().trim()
+        const songs = genres[search]
+        const list = document.getElementById("song-suggestions")
+        const heading = document.getElementById("results-heading")
+        list.innerHTML = ""
+        if(songs){
+            heading.textContent = "Results for " + search;
+            songs.forEach(function(song){
+                const item = document.createElement("li");
+                item.textContent = song;
+                list.appendChild(item);
+            });
+        } else{
+            heading.textContent = "No songs found";
+            const item = document.createElement("li");
+            item.textContent = "Sorry, no playlist for '" + search + "' yest.";
+            list.appendChild(item);
+        }
+            
+    }
+</script>
 </body>
 </html>
