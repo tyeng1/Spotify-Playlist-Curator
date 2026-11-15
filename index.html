@@ -2,8 +2,21 @@
 <html>
 <head>
     <title>Spotify Playlist Curator</title>
+    <style>
+        img {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        vertical-align: middle;
+        margin: 20px;
+    }
+
+        audio{
+        vertical-align: middle;
+    }
+    </style>
 </head>
-<body>
+<body> 
 <h1>Spotify Playlist Curator</h1>
 <p>Welcome to the Spotify Playlist Curator! This website allows you to create and manage your Spotify playlists based on your music preferences.</p>
 <label for="genre">Select your favorite genre:</label>
@@ -80,33 +93,41 @@
             data.results.sort(function() { return Math.random() - 0.5});
             const songs = data.results.slice(0, 10);
             if(data.results.length > 0){
-            heading.textContent = "Results for " + search;
-            currentGenre = search
-            songs.forEach(function(result){
-                const song = result.trackName + " - " + result.artistName;
-                const item = document.createElement("li");
-                item.textContent = song;
-                // An add button for each suggested song as well as an add function
-                // grays out and changes to check mark when added
-                const button_add_song = document.createElement("button")
-                button_add_song.textContent = "Add"
-                button_add_song.onclick = function() {AddToPlaylist(song); 
-                button_add_song.textContent = "✔️";
-                button_add_song.disabled = true;}
-                item.appendChild(button_add_song)
-                if(myPlaylist.includes(song)){
-                    button_add_song.textContent = "✔️";
-                    button_add_song.disabled = true;
-                }
-                // add image for songs
-                const img = document.createElement("img");
-                img.src = result.artworkUrl100;
-                img.width = 50;
-                item.appendChild(img);
+                heading.textContent = "Results for " + search;
+                currentGenre = search
+                songs.forEach(function(result){
+                    const song = result.trackName + " - " + result.artistName;
+                    const item = document.createElement("li");
+                    item.textContent = song;
+                    
+                    // add image for songs
+                    const img = document.createElement("img");
+                    img.src = result.artworkUrl100;
+                    item.prepend(img);
 
-                // display the songs 
-                list.appendChild(item);
-            });
+                    //add preview for song suggestions
+                    const audio = document.createElement("audio");
+                    audio.src = result.previewUrl;
+                    audio.controls = true;
+                    item.appendChild(audio);
+
+                    // An add button for each suggested song as well as an add function
+                    // grays out and changes to check mark when added
+                    const button_add_song = document.createElement("button")
+                    button_add_song.textContent = "Add"
+                    button_add_song.onclick = function() {AddToPlaylist(song); 
+                    button_add_song.textContent = "✔️";
+                    button_add_song.disabled = true;}
+                    item.appendChild(button_add_song)
+                    if(myPlaylist.includes(song)){
+                        button_add_song.textContent = "✔️";
+                        button_add_song.disabled = true;
+                    }
+                    button_add_song.style.margin = "5px";
+
+                    // display the songs 
+                    list.appendChild(item);
+                });
         } else{
             heading.textContent = "No songs found";
             const item = document.createElement("li");
