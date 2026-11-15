@@ -10,15 +10,40 @@
 <input type="text" id="genre" name="genre" placeholder="e.g., Pop, Rock, Jazz">
 <button type="button" onclick="CreatePlaylist()">Create Playlist</button>
 
-<h2 id="results=heading"> Results</h2>
+
+<h2 id="results-heading"> Results</h2>
 <p>Song List: </p>
 <ul id="song-suggestions"></ul>
+
+
+<h2> My Playlist</h2>
+<ul id="my-playlist"></ul>
 <script>
+    let myPlaylist = [];
+    let currentGenre = "";
     const genres = {
         "indie": ["The Less I Know The Better - Tame Impala", "The Suburbs - Arcade Fire", "Bitter Sweet Symphony - The Verve", "Take Me Out - Franz Ferdinand", "The Faithful Heart - Wons Phreely"],
         "rap":  ["Lose Yourself - Eminem", "Passionfruit - Drake", "rockstar (feat. 21 Savage) - Post Malone", "NOTE TO SELF - Langston Parris", "BABYLON - Markus X"],
         "pop": ["Hey Jude - The Beatles", "Billie Jean - Michael Jackson", "Janice STFU - Drake", "Great Expectation - Sienna Spiro", "Oh Yeah? - Steve Lacy"],
     }
+    
+    //ShowPlaylist() function
+    function ShowPlaylist(){
+        const grab_playlist = document.getElementById("my-playlist")
+        grab_playlist.innerHTML = ""
+        myPlaylist.forEach(function(song){
+            const item = document.createElement("li");
+            item.textContent = song;
+            grab_playlist.appendChild(item)
+        });
+    }
+
+    //Add song function
+    function AddToPlaylist(song){
+        myPlaylist.push(song)
+        ShowPlaylist()
+    }
+    
     function CreatePlaylist() {
         const input = document.getElementById("genre")
         const search = input.value.toLowerCase().trim()
@@ -28,15 +53,22 @@
         list.innerHTML = ""
         if(songs){
             heading.textContent = "Results for " + search;
+            currentGenre = search
             songs.forEach(function(song){
                 const item = document.createElement("li");
+                const button_add_song = document.createElement("button")
+                button_add_song.textContent = "Add"
+                button_add_song.onclick = function() {AddToPlaylist(song); 
+                    button_add_song.textContent = "✔️";
+                    button_add_song.disabled = true;}
                 item.textContent = song;
                 list.appendChild(item);
+                item.appendChild(button_add_song)
             });
         } else{
             heading.textContent = "No songs found";
             const item = document.createElement("li");
-            item.textContent = "Sorry, no playlist for '" + search + "' yest.";
+            item.textContent = "Sorry, no playlist for '" + search + "' yet.";
             list.appendChild(item);
         }
             
