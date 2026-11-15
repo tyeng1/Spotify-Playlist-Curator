@@ -18,8 +18,8 @@
             padding: 10px 20px;
             font-size: 16px;
             cursor: pointer;
-            button:hover { background-color: #1ed760; }
         }
+        button:hover { background-color: #1ed760; }
 
         ul{
             list-style-type: none;
@@ -27,7 +27,7 @@
         }
 
         li{
-            background-color: none;
+            background-color: transparent;
             border-radius: 10px;
             padding: 10px;
             font-family: "Georgia", serif;
@@ -123,9 +123,15 @@
         const heading = document.getElementById("results-heading")
         list.innerHTML = ""
         fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=500").then(function(response){return response.json().then(function(data){
-            data.results.sort(function() { return Math.random() - 0.5});
-            const songs = data.results.slice(0, 10);
-            if(data.results.length > 0){
+            //filtered for artist or genre searches only
+            const filtered = data.results.filter(function(result) {
+                if(result.artistName.toLowerCase().includes(search) || result.primaryGenreName.toLowerCase().includes(search)){
+                    return true;
+                }
+            });
+            filtered.sort(function() { return Math.random() - 0.5});
+            const songs = filtered.slice(0, 10);
+            if(filtered.length > 0){
                 heading.textContent = "Results for " + search;
                 currentGenre = search
                 songs.forEach(function(result){
@@ -164,7 +170,7 @@
         } else{
             heading.textContent = "No songs found";
             const item = document.createElement("li");
-            item.textContent = "Sorry, no playlist for '" + search + "' yet.";
+            item.textContent = "Sorry, no results for '" + search;
             list.appendChild(item);
         }
         });});
