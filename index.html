@@ -47,7 +47,6 @@
     function RemoveFromPlaylist(index){
         myPlaylist.splice(index, 1);
         ShowPlaylist();
-        CreatePlaylist();
     }
 
     //Add song function
@@ -62,11 +61,13 @@
         const list = document.getElementById("song-suggestions")
         const heading = document.getElementById("results-heading")
         list.innerHTML = ""
-        fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=10").then(function(response){return response.json().then(function(data){
+        fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=500").then(function(response){return response.json().then(function(data){
+            data.results.sort(function() { return Math.random() - 0.5});
+            const songs = data.results.slice(0, 10);
             if(data.results.length > 0){
             heading.textContent = "Results for " + search;
             currentGenre = search
-            data.results.forEach(function(result){
+            songs.forEach(function(result){
                 const song = result.trackName + " - " + result.artistName;
                 const item = document.createElement("li");
                 const button_add_song = document.createElement("button")
