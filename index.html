@@ -12,13 +12,19 @@
 
 
 <h2 id="results-heading"> Results</h2>
-<p>Song List: </p>
 <ul id="song-suggestions"></ul>
 
 
 <h2> My Playlist</h2>
 <ul id="my-playlist"></ul>
 <script>
+    //Show songs on enter button
+    const input = document.getElementById("genre");
+    input.addEventListener("keydown", function(event){
+        if(event.key === "Enter"){
+            CreatePlaylist();
+        }
+    });
     let myPlaylist = [];
     let currentGenre = "";
     const genres = {
