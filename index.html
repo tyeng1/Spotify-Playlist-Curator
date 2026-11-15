@@ -85,18 +85,27 @@
             songs.forEach(function(result){
                 const song = result.trackName + " - " + result.artistName;
                 const item = document.createElement("li");
+                item.textContent = song;
+                // An add button for each suggested song as well as an add function
+                // grays out and changes to check mark when added
                 const button_add_song = document.createElement("button")
                 button_add_song.textContent = "Add"
                 button_add_song.onclick = function() {AddToPlaylist(song); 
                 button_add_song.textContent = "✔️";
                 button_add_song.disabled = true;}
+                item.appendChild(button_add_song)
                 if(myPlaylist.includes(song)){
                     button_add_song.textContent = "✔️";
                     button_add_song.disabled = true;
                 }
-                item.textContent = song;
+                // add image for songs
+                const img = document.createElement("img");
+                img.src = result.artworkUrl100;
+                img.width = 50;
+                item.appendChild(img);
+
+                // display the songs 
                 list.appendChild(item);
-                item.appendChild(button_add_song)
             });
         } else{
             heading.textContent = "No songs found";
