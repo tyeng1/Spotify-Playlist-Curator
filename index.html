@@ -2,24 +2,54 @@
 <html>
 <head>
     <title>Spotify Playlist Curator</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
     <style>
         body{
-            background-color: #1DB954;
+            background-color: #2c2c2c;
             color: whitesmoke;
-            font-family: "Georgia", serif;
+            font-family: "Inter", sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 50px;
+        }
+
+        h1{
+            font-size: 48px;
+        }
+
+        h2{
+            margin-top: 40px;
+        }
+
+        h1 span{
+            color: #1DB954;
+        }
+    
+        footer{
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            font-size: 12px;
+            position: absolute;
+            text-align: center;
         }
 
         button{
-            background-color: black;
-            color: white;
-            font-family:"Georgia", serif;
+            background-color: #1DB954;
+            color: black ;
+            font-family:"Inter", sans-serif;
             border: none;
             border-radius: 20px;
-            padding: 10px 20px;
-            font-size: 16px;
+            padding: 8px 16px;
+            font-size: 14px;
             cursor: pointer;
+            
         }
         button:hover { background-color: #1ed760; }
+        li:hover {background-color: #454545;}
 
         ul{
             list-style-type: none;
@@ -27,12 +57,14 @@
         }
 
         li{
-            background-color: transparent;
+            background-color: #3a3a3a;
             border-radius: 10px;
             padding: 10px;
-            font-family: "Georgia", serif;
+            font-family: "Inter", sans-serif;
             margin-bottom: 10px;
-            font-size: 15px;
+            font-size: 20px;
+            transition:background-color 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         }
 
         img {
@@ -46,12 +78,33 @@
         audio{
             vertical-align: middle;
             margin: 10px;
+            display: block;
+            color-scheme: dark;
+            width: 80%;
+            margin: 10px auto;
+        }
+
+        input{
+            background-color: #3a3a3a;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-family: Inter, sans-serif;
+            width: 300px;
+            margin-top: 40px;
+        }
+        input:focus {outline: 2px solid #1DB954;}
+
+        header{
+            text-align: center;
         }
     </style>
 </head>
 <body> 
 <header>
-    <h1>Spotify Playlist Curator</h1>
+    <h1><span>Spotify</span> Playlist Curator</h1>
     <p>Welcome to the Spotify Playlist Curator! This website allows you to create and manage your Spotify playlists based on your music preferences.</p>
 </header>
 <label for="genre">Search for your favorite artist or genre:</label>
@@ -60,6 +113,7 @@
 
 
 <h2 id="results-heading"> Results</h2>
+<p id="search-above"> Search above to see songs</p>
 <ul id="song-suggestions"></ul>
 
 
@@ -133,10 +187,12 @@
     }
     
     function CreatePlaylist() {
-        const input = document.getElementById("genre")
-        const search = input.value.toLowerCase().trim()
-        const list = document.getElementById("song-suggestions")
-        const heading = document.getElementById("results-heading")
+        const input = document.getElementById("genre");
+        const search = input.value.toLowerCase().trim();
+        const list = document.getElementById("song-suggestions");
+        const heading = document.getElementById("results-heading");
+        const search_above = document.getElementById("search-above");
+        search_above.style.display = "none";
         list.innerHTML = ""
         heading.textContent = "Searching...";
         fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=500").then(function(response){return response.json().then(function(data){
@@ -161,11 +217,7 @@
                     img.src = result.artworkUrl100;
                     item.prepend(img);
 
-                    //add preview for song suggestions
-                    const audio = document.createElement("audio");
-                    audio.src = result.previewUrl;
-                    audio.controls = true;
-                    item.appendChild(audio);
+                    
 
                     // An add button for each suggested song as well as an add function
                     // grays out and changes to check mark when added
@@ -180,6 +232,12 @@
                         button_add_song.disabled = true;
                     }
                     button_add_song.style.margin = "5px";
+
+                    //add preview for song suggestions
+                    const audio = document.createElement("audio");
+                    audio.src = result.previewUrl;
+                    audio.controls = true;
+                    item.appendChild(audio);
 
                     // display the songs 
                     list.appendChild(item);
