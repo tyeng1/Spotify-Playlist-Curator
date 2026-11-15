@@ -27,11 +27,6 @@
     });
     let myPlaylist = [];
     let currentGenre = "";
-    const genres = {
-        "indie": ["The Less I Know The Better - Tame Impala", "The Suburbs - Arcade Fire", "Bitter Sweet Symphony - The Verve", "Take Me Out - Franz Ferdinand", "The Faithful Heart - Wons Phreely"],
-        "rap":  ["Lose Yourself - Eminem", "Passionfruit - Drake", "rockstar (feat. 21 Savage) - Post Malone", "NOTE TO SELF - Langston Parris", "BABYLON - Markus X"],
-        "pop": ["Hey Jude - The Beatles", "Billie Jean - Michael Jackson", "Janice STFU - Drake", "Great Expectation - Sienna Spiro", "Oh Yeah? - Steve Lacy"],
-    }
     
     //ShowPlaylist() function
     function ShowPlaylist(){
@@ -64,14 +59,15 @@
     function CreatePlaylist() {
         const input = document.getElementById("genre")
         const search = input.value.toLowerCase().trim()
-        const songs = genres[search]
         const list = document.getElementById("song-suggestions")
         const heading = document.getElementById("results-heading")
         list.innerHTML = ""
-        if(songs){
+        fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=10").then(function(response){return response.json().then(function(data){
+            if(data.results.length > 0){
             heading.textContent = "Results for " + search;
             currentGenre = search
-            songs.forEach(function(song){
+            data.results.forEach(function(result){
+                const song = result.trackName + " - " + result.artistName;
                 const item = document.createElement("li");
                 const button_add_song = document.createElement("button")
                 button_add_song.textContent = "Add"
@@ -92,6 +88,7 @@
             item.textContent = "Sorry, no playlist for '" + search + "' yet.";
             list.appendChild(item);
         }
+        });});
             
     }
 </script>
