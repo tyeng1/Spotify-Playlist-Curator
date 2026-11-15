@@ -27,8 +27,21 @@
     });
     let myPlaylist = [];
     let currentGenre = "";
+
+    // Loads the saved playlist
+    const saved = localStorage.getItem("myPlaylist")
+    if(saved){
+        myPlaylist = JSON.parse(saved);
+        ShowPlaylist();
+    }
+
+    //Save the playlist in local storage
+    function SavePlaylist(){
+        localStorage.setItem("myPlaylist", JSON.stringify(myPlaylist));
+    }
+
     
-    //ShowPlaylist() function
+    //ShowPlaylist() functionc
     function ShowPlaylist(){
         const grab_playlist = document.getElementById("my-playlist")
         grab_playlist.innerHTML = ""
@@ -47,12 +60,14 @@
     function RemoveFromPlaylist(index){
         myPlaylist.splice(index, 1);
         ShowPlaylist();
+        SavePlaylist();
     }
 
     //Add song function
     function AddToPlaylist(song){
         myPlaylist.push(song)
-        ShowPlaylist()
+        ShowPlaylist();
+        SavePlaylist();
     }
     
     function CreatePlaylist() {
