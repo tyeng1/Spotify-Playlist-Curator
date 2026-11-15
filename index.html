@@ -50,10 +50,12 @@
     </style>
 </head>
 <body> 
-<h1>Spotify Playlist Curator</h1>
-<p>Welcome to the Spotify Playlist Curator! This website allows you to create and manage your Spotify playlists based on your music preferences.</p>
-<label for="genre">Select your favorite genre:</label>
-<input type="text" id="genre" name="genre" placeholder="e.g., Pop, Rock, Jazz">
+<header>
+    <h1>Spotify Playlist Curator</h1>
+    <p>Welcome to the Spotify Playlist Curator! This website allows you to create and manage your Spotify playlists based on your music preferences.</p>
+</header>
+<label for="genre">Search for your favorite artist or genre:</label>
+<input type="text" id="genre" name="genre">
 <button type="button" onclick="CreatePlaylist()">Create Playlist</button>
 
 
@@ -62,7 +64,12 @@
 
 
 <h2> My Playlist</h2>
+<p id = "playlist-count">Count: 0</p>
 <ul id="my-playlist"></ul>
+<button type="button" onclick = "ClearAll()">Clear</button>
+<footer>
+    Data from the iTunes Search API
+</footer>
 <script>
     //Show songs on enter button
     const input = document.getElementById("genre");
@@ -100,11 +107,20 @@
             remove_song_button.onclick = function() {RemoveFromPlaylist(index)};
             item.appendChild(remove_song_button);
         });
+        const count = document.getElementById("playlist-count");
+        count.textContent = "Count: " + myPlaylist.length;
     }
 
     //Remove song from the my playlist
     function RemoveFromPlaylist(index){
         myPlaylist.splice(index, 1);
+        ShowPlaylist();
+        SavePlaylist();
+    }
+
+    // ClearAll() function to clear current My Playlist section
+    function ClearAll(){
+        myPlaylist = [];
         ShowPlaylist();
         SavePlaylist();
     }
@@ -122,6 +138,7 @@
         const list = document.getElementById("song-suggestions")
         const heading = document.getElementById("results-heading")
         list.innerHTML = ""
+        heading.textContent = "Searching...";
         fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=500").then(function(response){return response.json().then(function(data){
             //filtered for artist or genre searches only
             const filtered = data.results.filter(function(result) {
@@ -170,9 +187,10 @@
         } else{
             heading.textContent = "No songs found";
             const item = document.createElement("li");
-            item.textContent = "Sorry, no results for '" + search;
+            item.textContent = "Sorry, no results for '" + search + "'";
             list.appendChild(item);
         }
+
         });});
             
     }
