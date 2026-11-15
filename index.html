@@ -37,11 +37,22 @@
     function ShowPlaylist(){
         const grab_playlist = document.getElementById("my-playlist")
         grab_playlist.innerHTML = ""
-        myPlaylist.forEach(function(song){
+        myPlaylist.forEach(function(song, index){
             const item = document.createElement("li");
             item.textContent = song;
             grab_playlist.appendChild(item)
+            const remove_song_button = document.createElement("button");
+            remove_song_button.textContent = "Remove"
+            remove_song_button.onclick = function() {RemoveFromPlaylist(index)};
+            item.appendChild(remove_song_button);
         });
+    }
+
+    //Remove song from the my playlist
+    function RemoveFromPlaylist(index){
+        myPlaylist.splice(index, 1);
+        ShowPlaylist();
+        CreatePlaylist();
     }
 
     //Add song function
@@ -65,8 +76,12 @@
                 const button_add_song = document.createElement("button")
                 button_add_song.textContent = "Add"
                 button_add_song.onclick = function() {AddToPlaylist(song); 
+                button_add_song.textContent = "✔️";
+                button_add_song.disabled = true;}
+                if(myPlaylist.includes(song)){
                     button_add_song.textContent = "✔️";
-                    button_add_song.disabled = true;}
+                    button_add_song.disabled = true;
+                }
                 item.textContent = song;
                 list.appendChild(item);
                 item.appendChild(button_add_song)
