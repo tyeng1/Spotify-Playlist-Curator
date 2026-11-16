@@ -143,6 +143,7 @@
     });
     let myPlaylist = [];
     let currentGenre = "";
+    let suggestionButton = {};
 
     // Loads the saved playlist
     const saved = localStorage.getItem("myPlaylist")
@@ -175,15 +176,29 @@
         count.textContent = "Count: " + myPlaylist.length;
     }
 
+    //Changes the add button if remove or clear button was used restoring the add button
+    function ResetAddButton(song){
+        const lookup = suggestionButton[song];
+        if(lookup){
+            lookup.textContent = "Add";
+            lookup.disabled = false;
+        }
+    }
+
     //Remove song from the my playlist
     function RemoveFromPlaylist(index){
+        const song_name = myPlaylist[index];
         myPlaylist.splice(index, 1);
         ShowPlaylist();
         SavePlaylist();
+        ResetAddButton(song_name);
     }
 
     // ClearAll() function to clear current My Playlist section
     function ClearAll(){
+        myPlaylist.forEach(function(song){
+            ResetAddButton(song);
+        });
         myPlaylist = [];
         ShowPlaylist();
         SavePlaylist();
@@ -204,8 +219,9 @@
         const search_above = document.getElementById("search-above");
         search_above.style.display = "none";
         list.innerHTML = ""
+        suggestionButton = {};
         heading.textContent = "Searching...";
-        fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=500").then(function(response){return response.json().then(function(data){
+        fetch("https://itunes.apple.com/search?term="+search+"&media=music&entity=song&limit=200").then(function(response){return response.json().then(function(data){
             //filtered for artist or genre searches only
             const filtered = data.results.filter(function(result) {
                 if(result.artistName.toLowerCase().includes(search) || result.primaryGenreName.toLowerCase().includes(search)){
@@ -242,6 +258,9 @@
                         button_add_song.disabled = true;
                     }
                     button_add_song.style.margin = "5px";
+
+                    //store dictionary of song and button situation as an object, not a copy of it
+                    suggestionButton[song] = button_add_song;
 
                     //add preview for song suggestions
                     const audio = document.createElement("audio");
