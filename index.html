@@ -3,6 +3,7 @@
 <head>
     <title>Spotify Playlist Curator</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
     <style>
         body{
             background-color: #2c2c2c;
@@ -48,6 +49,13 @@
             cursor: pointer;
             
         }
+
+        button.clear-btn{
+            background: #3a3a3a;
+            color: white;
+        }
+        button.clear-btn:hover {background-color: #4a4a4a;}
+
         button:hover { background-color: #1ed760; }
         li:hover {background-color: #454545;}
 
@@ -69,10 +77,11 @@
 
         img {
             display: inline-block;
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
             vertical-align: middle;
             margin: 20px;
+            
         }
 
         audio{
@@ -120,7 +129,7 @@
 <h2> My Playlist</h2>
 <p id = "playlist-count">Count: 0</p>
 <ul id="my-playlist"></ul>
-<button type="button" onclick = "ClearAll()">Clear</button>
+<button type="button" onclick = "ClearAll()" class="clear-btn">Clear</button>
 <footer>
     Data from the iTunes Search API
 </footer>
@@ -159,6 +168,7 @@
             const remove_song_button = document.createElement("button");
             remove_song_button.textContent = "Remove"
             remove_song_button.onclick = function() {RemoveFromPlaylist(index)};
+            remove_song_button.style.margin = "5px";
             item.appendChild(remove_song_button);
         });
         const count = document.getElementById("playlist-count");
