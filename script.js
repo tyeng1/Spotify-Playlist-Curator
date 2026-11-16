@@ -142,6 +142,6 @@
             list.appendChild(item);
         }
 
-        });});
+        });}).catch(function(error){ heading.textContent = "Couldn't load songs"});
             
     }
