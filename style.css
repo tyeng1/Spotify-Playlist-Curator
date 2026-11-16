@@ -1,0 +1,104 @@
+body{
+            background-color: #2c2c2c;
+            color: whitesmoke;
+            font-family: "Inter", sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            padding-bottom: 50px;
+        }
+
+        h1{
+            font-size: 48px;
+        }
+
+        h2{
+            margin-top: 40px;
+        }
+
+        h1 span{
+            color: #1DB954;
+        }
+    
+        footer{
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            font-size: 12px;
+            position: absolute;
+            text-align: center;
+        }
+
+        button{
+            background-color: #1DB954;
+            color: black ;
+            font-family:"Inter", sans-serif;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            
+        }
+
+        button.clear-btn{
+            background: #3a3a3a;
+            color: white;
+        }
+        button.clear-btn:hover {background-color: #4a4a4a;}
+
+        button:hover { background-color: #1ed760; }
+        li:hover {background-color: #454545;}
+
+        ul{
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        li{
+            background-color: #3a3a3a;
+            border-radius: 10px;
+            padding: 10px;
+            font-family: "Inter", sans-serif;
+            margin-bottom: 10px;
+            font-size: 20px;
+            transition:background-color 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        img {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            vertical-align: middle;
+            margin: 20px;
+            
+        }
+
+        audio{
+            vertical-align: middle;
+            margin: 10px;
+            display: block;
+            color-scheme: dark;
+            width: 80%;
+            margin: 10px auto;
+        }
+
+        input{
+            background-color: #3a3a3a;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            font-family: Inter, sans-serif;
+            width: 300px;
+            margin-top: 40px;
+        }
+        input:focus {outline: 2px solid #1DB954;}
+
+        header{
+            text-align: center;
+        }
